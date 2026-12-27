@@ -39,11 +39,6 @@ Regenerate README inputs/outputs with `terraform-docs -c .github/linters/.terraf
 
 ## Assignment ownership
 
-All supported resource inputs are exposed. SDK `id` attributes are provider-managed, not creation inputs.
-Separate assignments derive `floating_ip_id` from the matching `ips` key and accept `server_id` as input.
-Unassigned IPs need `home_location`. Inline `server_id` remains supported, but cannot coexist with a
-separate assignment for that IP. A separate assignment does not manage guest operating-system networking.
-
 Switching between inline and separate assignment is an ownership migration. Review the plan carefully
 and import an existing assignment using its Floating IP ID into
 `module.<name>.hcloud_floating_ip_assignment.current["<key>"]` when adopting it.

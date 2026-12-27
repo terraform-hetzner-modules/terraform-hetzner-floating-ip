@@ -18,6 +18,7 @@ module "floating_ips" {
 
 The address is allocated independently of a server. Use `module.floating_ips.ip_addresses.web` to
 reference it, and add an assignment when a target server is available.
+Changing `type` or `home_location` replaces the Floating IP, so its address changes.
 
 ## Examples
 
@@ -57,11 +58,8 @@ The `assignments` output exposes the relationship attributes; `assignment_server
 by IP key. Use these outputs for separately managed associations: the IP resource's own `server_id`
 can reflect its last refresh, before a separate assignment was applied.
 
-For direct assignment through the IP resource, use `ips.<key>.server_id` instead. The module rejects
-using both forms for the same IP. Separate assignments require `home_location` because the IP must
-exist before it can be assigned. With inline `server_id`, location may be inferred by Hetzner.
-Changing type or home location replaces the IP. A separate assignment must be the sole owner of that
-IP's association, including resources outside this module.
+For direct assignment through the IP resource, use `ips.<key>.server_id` instead.
+See [assignment ownership](docs/ARCHITECTURE.md#assignment-ownership) before switching approaches.
 
 The target server must have a Primary IP of the same family and be in the same network zone and project.
 See [Hetzner's Floating IP overview](https://docs.hetzner.com/cloud/floating-ips/overview/) for assignment constraints.
@@ -115,8 +113,9 @@ The [full example](examples/full) demonstrates allocation and assignment only.
 ## Contributing
 
 See [CONTRIBUTING.md](docs/CONTRIBUTING.md) for local checks and contribution guidelines, and
-[UPGRADING.md](docs/UPGRADING.md) for compatibility and live acceptance checks. The generated
-[schema report](docs/SCHEMA.md) documents provider coverage and intentional omissions.
+[UPGRADING.md](docs/UPGRADING.md) for compatibility and live acceptance checks.
+The [architecture guide](docs/ARCHITECTURE.md) explains resource ownership and omissions.
+The [generated schema report](docs/SCHEMA.md) lists the provider fields.
 
 ## Authors
 
